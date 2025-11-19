@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Insanos MC - Formulário</title>
+<script>
+let chave = prompt("Digite a palavra-chave para acessar:");
+
+if (chave !== "insanos2025") {
+    alert("Acesso negado!");
+    window.close();
+}
+</script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        color: #222;
+        margin: 0;
+        padding: 0;
+    }
+
+    .logo-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .logo-container img {
+        width: 140px;       /* ajuste o tamanho */
+        height: auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 32px;
+        letter-spacing: 2px;
+        color: #111;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: -10px;
+        font-weight: 300;
+        font-size: 18px;
+        color: #444;
+    }
+
+    form {
+        width: 90%;
+        max-width: 700px;
+        margin: 25px auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    }
+
+    label {
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    select, input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0 20px 0;
+        background-color: #fafafa;
+        color: #222;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .participante {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 15px;
+    }
+
+    .participante:nth-child(even) {
+        background-color: #f7f7f7;
+    }
+
+    .participante select {
+        width: 120px;
+        padding: 4px;
+        font-size: 12px;
+        border-radius: 4px;
+        background-color: #fff;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background-color: #e63946;
+        color: #fff;
+        border: none;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #b72b37;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="logo-container">
+    <!--  -->
+    <img src="https://www.insanosmc.com.br/wp-content/uploads/2022/05/escudo-insanos-mc2-1-500x605-1.png" alt="Logo Insanos MC">
+</div>
+
+<h1>INSANOS MC</h1>
+<h2>Divisão Brasília</h2>
+
+<form id="formulario">
+
+    <label for="evento">Tipo de Evento:</label>
+    <select id="evento" name="evento" required>
+        <option value="">Selecione...</option>
+        <option>Reunião</option>
+        <option>Insight</option>
+        <option>Bonde</option>
+        <option>Ação Social</option>
+        <option>Lista de Participação</option>
+        <option>Atividades da Regional</option>
+      </select>
+
+    <label for="data">Data:</label>
+    <input type="date" id="data" name="data" required>
+
+    <h3>Registro de Participação</h3>
+
+    <div id="listaParticipantes"></div>
+
+    <button type="button" onclick="enviar()">Enviar para Google Sheets</button>
+
+</form>
+
+<script>
+const participantes = [
+    "Sanchez","Bbz","Doutor","Renato","Nascimento","Reryson","Prado",
+    "Pr. Anderson S","Scienza B+","Diaz","Olaerte 12","Marcelo 3d",
+    "Cerezo","Kako","Herles","Azevedo Jr","Santi Pai","Renato Kbça",
+    "Frota","Cartafina","Montanha","Soluço","Danilão","Ares","Necrópsia"
+];
+
+const container = document.getElementById("listaParticipantes");
+
+participantes.forEach(nome => {
+    container.innerHTML += `
+        <div class="participante">
+            <span>${nome}</span>
+            <select name="${nome}">
+                <option value="">-</option>
+                <option>Presente</option>
+                <option>Falta</option>
+                <option>Falta Justificada</option>
+            </select>
+        </div>
+    `;
+});
+
+function enviar() {
+    const form = document.getElementById("formulario");
+    const dados = new FormData(form);
+
+    fetch("https://script.google.com/macros/s/AKfycbw4BnNTdkJIRmiLE6svPnQiCTiTG524nJYpJVO7LmYZnKqkCecDMCH9QtBbbcEv0-bt/exec", {
+        method: "POST",
+        body: dados
+    })
+    .then(() => alert("Enviado com sucesso!"))
+    .catch(e => alert("Erro ao enviar: " + e));
+}
+</script>
+
+</body>
+</html>
